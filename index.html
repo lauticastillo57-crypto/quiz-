@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 Quiz Bíblico Interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- Menú Principal -->
+  <div id="menu">
+    <div class="container">
+      <h1 class="titulo-principal">
+        <i class="fas fa-book-bible"></i> Quiz Bíblico
+      </h1>
+      <p class="subtitulo">¡Selecciona una temática y pon a prueba tus conocimientos!  🎯</p>
+      
+      <div class="menu-grid">
+        <button class="tema-btn biblia" onclick="iniciarCuestionario('biblia')">
+          <i class="fas fa-book"></i>
+          <span>Biblia</span>
+          <small>17 preguntas</small>
+        </button>
+        
+        <button class="tema-btn dios" onclick="iniciarCuestionario('dios')">
+          <i class="fas fa-hands-praying"></i>
+          <span>Dios</span>
+          <small>5 preguntas</small>
+        </button>
+        
+        <button class="tema-btn jesucristo" onclick="iniciarCuestionario('jesucristo')">
+          <i class="fas fa-cross"></i>
+          <span>Jesucristo</span>
+          <small>84 preguntas</small>
+        </button>
+        
+        <button class="tema-btn espiritu" onclick="iniciarCuestionario('espiritu')">
+          <i class="fas fa-dove"></i>
+          <span>Espíritu Santo</span>
+          <small>21 preguntas</small>
+        </button>
+        
+        <button class="tema-btn iglesia" onclick="iniciarCuestionario('iglesia')">
+          <i class="fas fa-church"></i>
+          <span>Iglesia</span>
+          <small>31 preguntas</small>
+        </button>
+        
+        <button class="tema-btn escatologia" onclick="iniciarCuestionario('escatologia')">
+          <i class="fas fa-scroll"></i>
+          <span>Escatología</span>
+          <small>34 preguntas</small>
+        </button>
+        
+        <button class="tema-btn aleatorio" onclick="iniciarCuestionario('aleatorio')">
+          <i class="fas fa-random"></i>
+          <span>Aleatorio</span>
+          <small>Todas mezcladas</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor del Quiz -->
+  <div id="quiz-container" style="display: none;">
+    <div class="container">
+      <!-- Barra de progreso -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      
+      <!-- Contador de preguntas -->
+      <div class="contador">
+        <span id="pregunta-actual">1</span> / <span id="total-preguntas">10</span>
+      </div>
+      
+      <!-- Pregunta -->
+      <div class="question-card">
+        <h2 id="question">¿Pregunta aquí?</h2>
+      </div>
+      
+      <!-- Opciones -->
+      <div id="options"></div>
+      
+      <!-- Feedback -->
+      <div id="feedback"></div>
+      
+      <!-- Botones -->
+      <div class="button-container">
+        <button id="next-btn" class="btn-next">
+          Siguiente <i class="fas fa-arrow-right"></i>
+        </button>
+        <button id="back-btn" class="btn-back" onclick="volverAlMenu()">
+          <i class="fas fa-home"></i> Menú Principal
+        </button>
+      </div>
+      
+      <!-- Resultado -->
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
